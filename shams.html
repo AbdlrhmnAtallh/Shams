@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shams | شمس</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#c9a227;--ink:#161616;--mut:#8a8a8a;--ln:#eee;--sand:#f8f5ec}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:15px/1.5 Poppins,Cairo,sans-serif;color:var(--ink);background:#fff}
+[lang=ar] body{font-family:Cairo,Poppins,sans-serif}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.top{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:8px 12px}
+header{position:sticky;top:0;z-index:20;background:#ffffffeb;backdrop-filter:blur(10px);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;padding:12px 5%}
+.logo{font:700 32px 'Dancing Script',cursive;display:inline-flex;align-items:flex-start;gap:2px;line-height:1;text-decoration:none;direction:ltr}
+.logo svg{width:14px;fill:var(--g)}
+.lgi{height:40px}
+.hd{display:flex;gap:10px;align-items:center}
+.pill{border:1px solid var(--ink);border-radius:99px;padding:6px 15px;font-size:13px}
+.cnt{background:var(--g);color:#fff;border-radius:99px;padding:0 7px;margin-inline-start:6px;font-size:12px}
+.hero{text-align:center;padding:64px 5% 46px;background:radial-gradient(circle at 50% 0,#fbf5df,#fff 62%)}
+.hero svg{width:clamp(70px,12vw,110px);fill:var(--g)}
+.hero h1{font-size:clamp(30px,6vw,58px);line-height:1.2;margin:16px auto;max-width:720px;font-weight:600}
+.hero p{color:var(--mut);margin-bottom:26px}
+.btn{background:var(--ink);color:#fff;border-radius:99px;padding:12px 30px;font-weight:500;display:inline-block;text-decoration:none}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 5% 26px}
+.chips button{border:1px solid var(--ln);border-radius:99px;padding:7px 18px;font-size:13px}
+.chips .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));grid-auto-rows:1fr;gap:28px 18px;padding:0 5% 70px;max-width:1300px;margin:auto}
+.card{display:flex;flex-direction:column;cursor:pointer}
+.im{position:relative;aspect-ratio:4/5;background:var(--sand);border-radius:14px;overflow:hidden}
+.im::before{content:"✦";position:absolute;inset:0;display:grid;place-items:center;font-size:42px;color:var(--g);opacity:.5}
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .im img{transform:scale(1.04)}
+.tag{position:absolute;top:10px;inset-inline-start:10px;z-index:2;background:#fff;border-radius:99px;font-size:11px;font-weight:600;padding:3px 10px}
+.t{margin-top:10px;font-weight:500;line-height:1.4;height:2.8em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.pr b{font-weight:600}
+.pr s{color:var(--mut);font-size:12px;margin-inline-start:6px}
+.add{background:var(--ink);color:#fff;width:34px;height:34px;border-radius:50%;font-size:19px;line-height:1}
+.add:disabled{opacity:.25}
+.ov{position:fixed;inset:0;background:#0006;z-index:40;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.box{background:#fff;border-radius:18px;max-width:780px;width:100%;max-height:90vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:22px;position:relative}
+.box .im{aspect-ratio:1}
+.th{display:flex;gap:8px;margin-top:8px}
+.th img{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--ln);cursor:pointer}
+.x{position:absolute;top:8px;inset-inline-end:14px;font-size:22px;z-index:3}
+.dr{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,100%);background:#fff;z-index:50;transform:translateX(110%);transition:transform .3s;display:flex;flex-direction:column;padding:20px;box-shadow:0 0 40px #0003}
+[dir=rtl] .dr{transform:translateX(-110%)}
+.dr.on{transform:none}
+.dh{display:flex;justify-content:space-between;font-size:18px;margin-bottom:10px}
+.dl{flex:1;overflow:auto}
+.ln{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);align-items:center;font-size:13px}
+.ln .im{width:54px;flex:none;aspect-ratio:1;border-radius:8px}
+.ln .im::before{font-size:16px}
+.qt{display:flex;gap:8px;align-items:center}
+.qt button{border:1px solid var(--ln);width:26px;height:26px;border-radius:50%}
+.tl{display:flex;justify-content:space-between;padding:3px 0}
+.fm{flex:1;overflow:auto}
+.fm>input{width:100%;padding:11px;border:1px solid #e3e3e3;border-radius:10px;font:inherit;margin-bottom:8px}
+.fm label{display:block;border:1px solid var(--ln);border-radius:10px;padding:10px;margin-bottom:6px;font-size:13px}
+.dr .btn{width:100%;text-align:center;margin-top:10px}
+.bk{margin-top:8px;color:var(--mut)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:99px;z-index:90;display:none;max-width:90%;text-align:center}
+footer{border-top:1px solid var(--ln);text-align:center;padding:40px 5%;color:var(--mut);font-size:13px;display:grid;gap:10px;justify-items:center}
+@media(max-width:640px){.box{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}}
+</style>
+</head>
+<body>
+<div class="top" data-i="ship"></div>
+<header><a id="lg" href="#"></a><div class="hd"><button class="pill" id="lang"></button><button class="pill" id="cb"><span data-i="cart"></span><span class="cnt" id="cn">0</span></button></div></header>
+<section class="hero"><svg viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg><h1 data-i="h1"></h1><p data-i="sub"></p><a class="btn" href="#shop" data-i="cta"></a></section>
+<nav class="chips" id="chips"></nav>
+<main class="grid" id="shop"></main>
+<footer id="ft"></footer>
+<div class="ov" id="pm"><div class="box" id="pb"></div></div>
+<div class="dr" id="dr"></div>
+<div class="toast" id="ts"></div>
+<script>
+// ---- Settings: edit these ----
+const CONFIG={whatsapp:"201064845771",instagram:"shamsavenue",shipping:7,logo:"",paymob:"/.netlify/functions/paymob"};
+// logo: put your logo file path here (e.g. "images/logo.png") to replace the built-in wordmark
+const IMG="images/products/";
+
+// ---- Products: copy a block and edit it, same format as before ----
+const mk=n=>({nameEn:`Set of ${n} Dual Tip Touch Markers`,nameAr:`شنطة الوان ماركرز ${n} لون`,descriptionEn:`The Valkryie ${n}-Piece Marker Pen Set is great for all your coloring and drawing needs. The double-tip design of this set lets you draw and color the outline of your subject with alcohol inks.`,descriptionAr:`مجموعة اقلام مكونة من ${n} قلم تلوين. يتيح لك تصميمها ذو الرأسين رسم وتلوين الخطوط الخارجية لموضوعك باستخدام أحبار الكحول.`});
+const MI=IMG+"color-set48/color-bag-2.jpg",MA=[IMG+"color-set48/colors-bag-main1.jpg",IMG+"color-set48/color-bag-3.jpg"];
+const P=[
+{id:1,...mk(48),price:285,originalPrice:320,category:"colors",image:MI,additionalImages:MA,isOffer:true,isFeatured:true,stock:20},
+{id:2,nameEn:"Cozy Moments - 22 Pages - includes Colors-test page - Single-Sided pages",nameAr:"كتاب تلوين Cozy Moments 22صفحة",descriptionEn:"Escape into a world of warmth and calm with the Cozy Moments Coloring — your perfect companion for relaxation and creative expression!",descriptionAr:"كتاب تلوين مكون من ٢٢ صفحة - تتضمن صفحة اختبار الألوان - صفحات مطبوعة على وجه واحد",price:105,originalPrice:120,category:"books",image:IMG+"COLORIGN-BOOK-COZY-MOMENTS/cozy-moments1.jpg",additionalImages:[IMG+"COLORIGN-BOOK-COZY-MOMENTS/cozy-moments2.jpg",IMG+"COLORIGN-BOOK-COZY-MOMENTS/cozy-moments3.jpg"],isOffer:true,isFeatured:true,stock:20},
+{id:3,nameEn:"Women Glitter Fur Bear Keychain - Silver",nameAr:"ميدالية مفاتيح - دب فضي",descriptionEn:"Product Dimensions: 17 x 10 x 3 cm; 20 g",descriptionAr:"ابعاد المنتج: 17 x 10 x 3cm -- وزن المنتج 20 g",price:150,originalPrice:200,category:"accessories",image:"",additionalImages:[],isOffer:true,isFeatured:true,stock:20},
+{id:4,nameEn:"Bracelet Making Kit",nameAr:"طقم متكامل لصناعة الأساور والعقود باستخدام الخرز الملون",descriptionEn:"Create your own colorful bracelets! A complete DIY jewelry-making kit packed with colorful beads, charms, letters and everything you need to get creative.\n- 4,600+ Colorful Clay Beads\n- 500+ Charms & Accessories\n- 1 Pair of Scissors\n- 2 Plastic Tweezers\n- A–Z Letter Beads\n- Smiley Face Beads\n- 10m Elastic Cord",descriptionAr:"اصنعي اكسسواراتك بنفسك! مع كل الادوات اللي هتحتاجيها للابداع.\n- أكثر من 4600 خرزة ملونة\n- أكثر من 500 قطعة زينة وإكسسوارات\n- مقص واحد\n- 2 ملقاط بلاستيك\n- حروف من A إلى Z\n- خرز smiley faces\n- خيط مطاطي بطول 10 متر",price:300,originalPrice:360,category:"accessories",image:"",additionalImages:[],isOffer:true,isFeatured:true,stock:20},
+{id:5,...mk(80),price:390,originalPrice:420,category:"colors",image:MI,additionalImages:MA,isOffer:true,isFeatured:true,stock:20},
+{id:6,...mk(36),price:220,originalPrice:280,category:"colors",image:MI,additionalImages:MA,isOffer:true,isFeatured:true,stock:20},
+{id:7,...mk(24),price:190,originalPrice:210,category:"colors",image:MI,additionalImages:MA,isOffer:true,isFeatured:true,stock:20}
+];
+
+// ---- Text ----
+const T={en:{ship:"Flat 7 EGP shipping across Egypt. Pay online or on delivery.",cart:"Cart",h1:"Art supplies that make every page shine",sub:"Markers, coloring books and creative kits.",cta:"Shop now",all:"All",offers:"Offers",colors:"Colors",books:"Coloring books",accessories:"Accessories & kits",added:"Added to cart",add:"Add to cart",empty:"Your cart is empty",sub1:"Subtotal",shp:"Shipping",tot:"Total",co:"Checkout",name:"Full name",phone:"Phone (WhatsApp)",city:"City",addr:"Full address",mail:"Email (optional)",online:"Pay online (card, Vodafone Cash, InstaPay wallet)",cod:"Cash on delivery",wa:"Order on WhatsApp (pay by InstaPay or Vodafone Cash)",place:"Place order",back:"Back to cart",need:"Please fill in name, phone, city and address.",noPay:"Online payment isn't set up yet. Please choose another option.",paid:"Payment received. Thank you!",ft:"Secure online payments by Paymob. Cash on delivery available."},
+ar:{ship:"شحن ثابت 7 جنيه لكل مصر. ادفع أونلاين أو عند الاستلام.",cart:"السلة",h1:"أدوات فنية تخلّي كل صفحة تلمع",sub:"ماركرز وكتب تلوين وأدوات إبداعية.",cta:"تسوق الآن",all:"الكل",offers:"العروض",colors:"الألوان",books:"كتب التلوين",accessories:"إكسسوارات وأطقم",added:"تمت الإضافة للسلة",add:"أضف للسلة",empty:"السلة فاضية",sub1:"المجموع",shp:"الشحن",tot:"الإجمالي",co:"إتمام الطلب",name:"الاسم بالكامل",phone:"رقم الموبايل (واتساب)",city:"المدينة",addr:"العنوان بالتفصيل",mail:"البريد الإلكتروني (اختياري)",online:"ادفع أونلاين (كارت، فودافون كاش، إنستاباي)",cod:"الدفع عند الاستلام",wa:"اطلب عبر واتساب (الدفع بإنستاباي أو فودافون كاش)",place:"تأكيد الطلب",back:"رجوع للسلة",need:"من فضلك اكتب الاسم والموبايل والمدينة والعنوان.",noPay:"الدفع أونلاين غير مفعّل بعد. اختر طريقة أخرى.",paid:"تم الدفع بنجاح، شكراً لك!",ft:"دفع آمن عبر Paymob. الدفع عند الاستلام متاح."}};
+
+// ---- App ----
+let L="ar",F="all",step=0,cart={};
+const $=s=>document.querySelector(s),t=k=>T[L][k],fm=n=>n+" "+(L=="ar"?"ج.م":"EGP");
+const nm=p=>L=="ar"?p.nameAr:p.nameEn,ds=p=>L=="ar"?p.descriptionAr:p.descriptionEn;
+const img=s=>s?`<img src="${s}" onerror="this.remove()">`:"";
+const logo=()=>CONFIG.logo?`<img class="lgi" src="${CONFIG.logo}" alt="shams">`:`<span class="logo">shams<svg viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg></span>`;
+const price=p=>`<b>${fm(p.price)}</b>${p.originalPrice>p.price?`<s>${fm(p.originalPrice)}</s>`:""}`;
+const items=()=>Object.entries(cart).map(([id,q])=>({p:P.find(x=>x.id==id),q}));
+const sum=()=>items().reduce((s,i)=>s+i.p.price*i.q,0);
+const toast=m=>{const e=$("#ts");e.textContent=m;e.style.display="block";clearTimeout(window.tt);window.tt=setTimeout(()=>e.style.display="none",2400)};
+const cl=()=>$("#dr").classList.remove("on");
+
+function draw(){
+document.documentElement.lang=L;document.documentElement.dir=L=="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+$("#lang").textContent=L=="ar"?"EN":"عربي";
+$("#lg").innerHTML=logo();
+$("#chips").innerHTML=["all","offers","colors","books","accessories"].map(k=>`<button class="${F==k?"on":""}" onclick="F='${k}';draw()">${t(k)}</button>`).join("");
+$("#shop").innerHTML=P.filter(p=>F=="all"||(F=="offers"?p.isOffer:p.category==F)).map(p=>`<div class="card" onclick="show(${p.id})"><div class="im">${p.isOffer&&p.originalPrice>p.price?`<span class="tag">-${Math.round(100-p.price/p.originalPrice*100)}%</span>`:""}${img(p.image)}</div><div class="t">${nm(p)}</div><div class="row"><div class="pr">${price(p)}</div><button class="add" aria-label="${t("add")}" onclick="event.stopPropagation();add(${p.id})" ${p.stock<1?"disabled":""}>+</button></div></div>`).join("");
+$("#ft").innerHTML=`${logo()}<div><a href="https://instagram.com/${CONFIG.instagram}" target="_blank" rel="noopener">Instagram</a> &nbsp; <a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></div><div>${t("ft")}</div>`;
+bag();
+}
+
+function show(id){
+const p=P.find(x=>x.id==id),ims=[p.image,...p.additionalImages].filter(Boolean);
+$("#pb").innerHTML=`<button class="x" onclick="$('#pm').classList.remove('on')">✕</button><div><div class="im" id="mi">${img(ims[0])}</div><div class="th">${ims.map(s=>`<img src="${s}" onerror="this.remove()" onclick="$('#mi').innerHTML=img('${s}')">`).join("")}</div></div><div><h2 style="font-size:20px;line-height:1.4">${nm(p)}</h2><p class="pr" style="margin:8px 0">${price(p)}</p><p style="white-space:pre-line;color:#555;margin-bottom:16px">${ds(p)}</p><button class="btn" style="border:0;cursor:pointer" onclick="add(${p.id});$('#pm').classList.remove('on')">${t("add")}</button></div>`;
+$("#pm").classList.add("on");
+}
+
+function add(id){cart[id]=(cart[id]||0)+1;bag();toast(t("added"))}
+function qty(id,d){cart[id]+=d;if(cart[id]<1)delete cart[id];bag()}
+function bag(){$("#cn").textContent=Object.values(cart).reduce((a,b)=>a+b,0);if($("#dr").classList.contains("on"))dr()}
+
+const tot=s=>`<div class="tl"><span>${t("sub1")}</span><span>${fm(s)}</span></div><div class="tl"><span>${t("shp")}</span><span>${fm(CONFIG.shipping)}</span></div><div class="tl"><b>${t("tot")}</b><b>${fm(s+CONFIG.shipping)}</b></div>`;
+function dr(){
+const it=items(),s=sum(),head=`<div class="dh"><b>${t("cart")}</b><button onclick="cl()">✕</button></div>`;
+$("#dr").innerHTML=head+(step?
+`<div class="fm"><input id="fn" placeholder="${t("name")}"><input id="fp" type="tel" placeholder="${t("phone")}"><input id="fc" placeholder="${t("city")}"><input id="fa" placeholder="${t("addr")}"><input id="fe" type="email" placeholder="${t("mail")}">${["online","cod","wa"].map((k,i)=>`<label><input type="radio" name="pay" value="${k}" ${i?"":"checked"}> ${t(k)}</label>`).join("")}</div>${tot(s)}<button class="btn" style="border:0;cursor:pointer" onclick="order()">${t("place")}</button><button class="bk" onclick="step=0;dr()">${t("back")}</button>`:
+`<div class="dl">${it.length?it.map(({p,q})=>`<div class="ln"><div class="im">${img(p.image)}</div><div style="flex:1">${nm(p)}<br><b>${fm(p.price*q)}</b></div><div class="qt"><button onclick="qty(${p.id},-1)">−</button>${q}<button onclick="qty(${p.id},1)">+</button></div></div>`).join(""):`<p style="color:var(--mut);text-align:center;margin-top:40px">${t("empty")}</p>`}</div>${it.length?tot(s)+`<button class="btn" style="border:0;cursor:pointer" onclick="step=1;dr()">${t("co")}</button>`:""}`);
+}
+
+async function order(){
+const g=i=>$("#"+i).value.trim(),c={name:g("fn"),phone:g("fp"),city:g("fc"),addr:g("fa"),mail:g("fe")},pay=document.querySelector("[name=pay]:checked").value;
+if(!c.name||!c.phone||!c.city||!c.addr)return toast(t("need"));
+if(pay=="online"){
+try{const r=await fetch(CONFIG.paymob,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:items().map(i=>({id:i.p.id,qty:i.q})),customer:c})}),d=await r.json();
+if(!d.url)throw 0;location.href=d.url}catch(e){toast(t("noPay"))}
+return}
+const lines=items().map(i=>`- ${i.p.nameEn} x${i.q} = ${i.p.price*i.q} EGP`).join("\n");
+location.href=`https://wa.me/${CONFIG.whatsapp}?text=`+encodeURIComponent(`New Shams order\n${lines}\nShipping: ${CONFIG.shipping} EGP\nTotal: ${sum()+CONFIG.shipping} EGP\nPayment: ${pay=="cod"?"Cash on delivery":"InstaPay / Vodafone Cash after confirmation"}\nName: ${c.name}\nPhone: ${c.phone}\nCity: ${c.city}\nAddress: ${c.addr}`);
+}
+
+$("#lang").onclick=()=>{L=L=="ar"?"en":"ar";draw()};
+$("#cb").onclick=()=>{step=0;$("#dr").classList.add("on");dr()};
+draw();
+if(/[?&]success=true/.test(location.search))toast(t("paid"));
+</script>
+</body>
+</html>
